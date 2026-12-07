@@ -1,0 +1,58 @@
+diff -up plplot-5.15.0/bindings/python/plplotc.i.swig45 plplot-5.15.0/bindings/python/plplotc.i
+--- plplot-5.15.0/bindings/python/plplotc.i.swig45	2026-07-28 10:23:36.392606837 +0200
++++ plplot-5.15.0/bindings/python/plplotc.i	2026-07-28 10:23:36.396606919 +0200
+@@ -756,7 +756,7 @@ typedef PLINT          PLBOOL;
+     $1 = buff;
+ }
+ %typemap( argout ) char *OUTPUT {
+-    PyObject *o = PyString_FromString( $1 );
++    PyObject *o = PyUnicode_FromString( $1 );
+     $result = SWIG_AppendOutput( $result, o );
+ }
+ 
+@@ -1143,10 +1143,10 @@ typedef void ( *label_func )( PLINT, PLF
+                 fprintf( stderr, "label callback failed with 3 arguments\n" );
+                 PyErr_SetString( PyExc_RuntimeError, "label callback must take 3 arguments." );
+             }
+-            else if ( PyString_Check( result ) )
++            else if ( PyBytes_Check( result ) )
+             {
+                 // should I test the type here?
+-                pystring = PyString_AsString( result );
++                pystring = PyBytes_AsString( result );
+                 strncpy( string, pystring, len );
+             }
+             else if ( PyUnicode_Check( result ) )
+@@ -1266,7 +1266,7 @@ typedef void ( *label_func )( PLINT, PLF
+             }
+             else
+             {
+-                str = PyString_AsString( rep );
++                str = PyBytes_AsString( rep );
+             }
+             if ( strstr( str, "function pltr0" ) != 0 )
+             {
+@@ -1587,9 +1587,9 @@ typedef void ( *label_func )( PLINT, PLF
+     {
+         $1[i] = NULL;
+         elt   = PySequence_Fast_GET_ITEM( $input, i );
+-        if ( PyString_Check( elt ) )
++        if ( PyBytes_Check( elt ) )
+         {
+-            $1[i] = PyString_AsString( elt );
++            $1[i] = PyBytes_AsString( elt );
+         }
+         else if ( PyUnicode_Check( elt ) )
+         {
+@@ -1626,9 +1626,9 @@ typedef void ( *label_func )( PLINT, PLF
+     for ( i = 0; i < tmp; i++ )
+     {
+         PyObject *s = PyList_GetItem( $input, i );
+-        if ( PyString_Check( s ) )
++        if ( PyBytes_Check( s ) )
+         {
+-            $2[i] = PyString_AsString( s );
++            $2[i] = PyBytes_AsString( s );
+         }
+         else if ( PyUnicode_Check( s ) )
+         {
